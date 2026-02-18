@@ -1,0 +1,121 @@
+1)
+
+a. What is Context-Free Grammar (CFG)?
+
+Is a set of rules that tells how sentences can be created, in a way that tells 
+what can come after what. Each rule replaces one non terminal symbol wwith a combination
+of terminals and non terminals. 
+
+b. Example structure of a CFG
+
+S = Subject Verb Object 
+
+Subject "I"
+Verb "eat"
+Object "pasta"
+
+c. Consider the following grammar:
+
+I choose S -> VP VP -> Verb NP
+
+verb = read NP
+Det = the 
+NOM -> Noun 
+Noun = book 
+
+"Read the book"
+
+      S
+      |
+      VP
+     /  \
+  Verb   NP
+    |   /  \
+  read Det NOM
+       |    |
+      the  Noun
+            |
+          book
+
+2)
+
+a. What are Semantic Role and Semantic Role Labeling (SRL)?
+
+Semantic Role = Describes the function or meaning of each part of a sentence in
+relation to the main action or event outside of grammar. Such as who did it, when did
+it happen, where did it take place, etc. Helps to understand deeper roles.
+
+Semantic Role Labeling (SRL) = A process that reads a sentence and automatically tags
+each part with its semantic role, such as identifying who performed the action, what
+was influenced, and where the event happened.
+
+b. What roles do Parsing and Parts of speech tagging play in SRL? 
+
+SRL can accurately assign semantic responsibilities by understanding a sentences
+structure through parsing and part-of-speech tagging. Part-of-speech tagging specifies
+whether each word is a noun, verb, adjective, etc., so SRL knows whether words can be
+person, action, or object. Parsing displays how the words fit together in phrases and
+clauses, allowing SRL to see relationships like which noun belongs with which verb so
+it can appropriately label roles like as who did the activity and what was affected.
+
+c. Why is a good corpus important in tasks like SRL? 
+
+A strong corpus is important in Semantic Role Labeling because it provides clear
+varied, and well annotated examples that help a model learn how meaning connects to
+sentence structure. Without good training data an SRL system won’t learn these
+patterns well and will struggle to correctly identify roles in a new sentences.
+
+d. Explain how machine learningl classification is incorporated in SRL.
+
+Machine learning classificaiton in SRL the computer guesses the correct role label 
+for each part of a sentence using a pattern it learned form human labelling examples. 
+
+3)
+
+a. What do you understand by parsing?
+
+Parsing is a way to take a sentence apart and see how the words would fit together. It
+finds what words belong together in groups and which word is connected to what, so we
+understand a sentence structure, action, object etc and looking at how the rest of the
+sentencd describes them. 
+
+b. Explain the main steps of the CKY Algorithm. 
+
+Main steps of the CKY Algorithm come from a way to check if a sentence follows a
+grammar and to show its structure. It uses a table to break the sentence into smaller
+parts. It fils the table by matching words and combinations of words to grammar rules
+At the end it sees if the whole sentence can be made from the rules. 
+
+4)
+
+a. Explain the terms: bag-of-words, TF-ID, features, feature-extraction.
+
+Bag-of-Words is a way to represent text by listing all the words, ignoring grammar and
+order just focusing on how many tiems each word appears. 
+
+TF-IDF is a method that shows how important a word is in a document compared to all
+documents giving higher weight to rare but important words 
+
+Features is a peice of information or characteristics form datat that a machine
+learninng model can use to make a decision like word counts or sentence length. 
+
+Feature-Extraction is a process of turning raw data (such as text) into useful features
+that a model can understand and learn from. 
+
+b. Write a program that can extract "bag-of-words" and TFIDF from a collection of documents. 
+
+completed 
+
+c. What are the steps that need to be carried out on a collection of documents before carrying out a classification task with machine learning? 
+
+Steps that are needed to be carried out on a collection of documents before carrying out a classfiication task with machine learning are collecting and
+cleaning the document by deleting punctuation, numbers and extra space also sometimes common stop words. Then the text is normalized by converting it to
+lowercase and sometimes reducing words to their base form through something like lemmatization. Also it converts into numerical features using a way like
+bag-of-words or tf-idf so the machine learning model can understand it. After that the data is split into training and testing sets allowing the model to
+learn patters from the training data and be evaluated on new data. At the end the model is trained and tested to check its performance. 
+
+d. Write down a program to carry out classification on a dataset of your choice using tools from the Scikit Learn package. Explain what classification you are performing and shed some light on your choice of machine learning algorithm. 
+
+completed 
+
+In this program, I try to predict if a bakery review is good or bad. I have a small set of reviews that are already labeled as good or bad. I use CountVectorizer to turn the words in the reviews into numbers that the computer can understand. Then, I train a Multinomial Naive Bayes model, which is a method that works well with text data. Finally, I use the model to guess whether new reviews are good or bad, showing how we can classify text using Scikit learn.

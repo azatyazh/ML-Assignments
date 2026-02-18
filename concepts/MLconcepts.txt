@@ -1,0 +1,75 @@
+What is meant by "Language Models"?
+
+    Language models are smart word predictors that machines use to 
+    interpret and produce human language. Basically a pretty excellent 
+    guessing game in which the computer learns patterrns from a large amount 
+    of text to anticipate which word should come next in a phrase. 
+
+According to the chain rule, what is the probability P(W) of a word sequence W where W=(w1, w2, w3, w4)?
+
+    According to the chain rule of probability, the probability of the entire word sequence W = (w1, w2, w3, w4) 
+    is calculated by multiplying together the probabilities of each word given all the words that came before it. 
+    This means P(W) = P(w1) × P(w2|w1) × P(w3|w1,w2) × P(w4|w1,w2,w3). In simpler terms, we first find the probability 
+    of the first word w1 appearing by itself, then multiply by the probbability of the second word w2 appearing 
+    after we've seen w1, then multiply by th probability of the third word w3 appearing after we've seen both w1 and w2, 
+    and finally multiply by the probability of the fourth word w4 appearing after we've seen w1, w2, and w3.
+    This chain rule allows to break down the complex probability of a whole sentence into simpler, 
+    step by step conditional probabilities that are easier for language models to calculate and work with.
+
+The corpus is analyzed to calculate word probabilities. 
+
+    "Alice was beginning to get very tired of sitting by her sister on the bank, 
+    and of having nothing to do: once or twice she had peeped into the book her 
+    sister was reading, but it had no pictures or conversations in it, and what 
+    is the use of a book,thought Alice, without pictures or conversations?"
+
+P(the) equals 3 divided by 69 total words, giving approximately 0.0435. 
+P(the|into) equals 1.0000 since "the" always follows "into" in the text. 
+P(the|to) equals 0.0000 because "the" never follows "to" in this corpus.
+
+Given the Corpus: 
+
+<s> I am Sam </s> = 3 words I, am, Sam
+<s> Sam I am </s> = 3 words Sam I am
+<s> I do not like green eggs and ham </s> = 8 words I, do, not, like, green, eggs, and, ham
+
+Total words between sentence markers = 3 + 3 + 8 = 14 words
+
+I, am, Sam, do, not, like, green, eggs, and, ham = 10 unique words
+
+What is:
+
+1. P(<s> I like pink <s>), without smoothing
+    It's 0% probability, since the bigram "I like" never appears in the corpus
+    we have "I am" and "I do" and "Sam I" so "like pink" never apeears.
+
+2. P(<s> I like pink eggs and cheese <s>), without smoothing 
+    It's also 0% probability, bigrams include "I like", "like pink", "pink eggs", and "and cheese".
+    The chain of probabilities contains multiple zeros.
+
+3. P(<s> I I like pink eggs and cheese <s>), with add-one smoothing 
+
+    With add one smoothing and vocabulary size of 10 words, 
+    all bigrams receive at least a small probability. 
+    While "I I" and other sequences are unique, add one smoothing prevents zero probabilities, 
+    making this a very small but non zero value.
+
+    Parts of Speech (POS) Tagging?
+    
+    It is the process of identifying each word in a document by its 
+    grammatical category, such as noun, verb, adjective, or adverb. 
+    
+    Thinking about giving each word a job description depending on how it 
+    appears in a phrase. For example, in "The cat sleeps quietly," "cat" 
+    is a noun, "sleeps" is a verb, and "quietly" is an adverb.
+
+Explain with examples why is POS tagging difficult.
+
+    POS tagging is tricky because words can have different meanings 
+    depending on the context. For example, “run” can be a noun 
+    (“I went for a run”) or a verb (“I run every morning”). 
+    
+    In “I can’t bear the noise,” “bear” is a verb, but in 
+    “The bear is sleeping,” “bear” is a noun. This kind of ambiguity, 
+    along with new words, complex sentences, and changing grammar rules, 
+    makes it hard for computers to always choose the correct tag.
